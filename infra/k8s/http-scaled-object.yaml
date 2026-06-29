@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jovial-saraswati-3a6b06290f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-7c780b-coll-b92e816b5fcc49bf9ab43e8a4da748bd/ # e.g. /infallible-naveen-... jovial-saraswati-3a6b06290f/
+  scaleTargetRef:
+    name: jovial-saraswati-3a6b06290f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jovial-saraswati-3a6b06290f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
